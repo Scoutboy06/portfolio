@@ -1,2 +1,4 @@
 public/
 *.env*
+/mockups/
+/data/home_private.yaml

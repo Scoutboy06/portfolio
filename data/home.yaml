@@ -1,0 +1,62 @@
+# Everything written on the start page. The order here is the order on the page.
+role: Developer at Inet. IT student at Chalmers.
+welcome:
+  - Make yourself at home.
+  - I’ll show you what I’m building.
+chess: I’ve played chess most of my life.
+music:
+  - Good music,
+  - good company.
+contact: Write to me
+
+# One to four projects. The first file in `media` is shown first; videos need a poster.
+projects:
+  - id: eden
+    name: Eden
+    tech: TypeScript, React, Bun
+    text: "A control room for coding agents: tasks, isolated workspaces and pull requests in one place."
+    media:
+      - { src: home/media/eden-film.webm, poster: home/media/eden-film-poster.webp, alt: "A short film about Eden: planning tasks, talking to agents, approving commands and reviewing changes" }
+      - { src: home/media/eden-chat.webm, poster: home/media/eden-chat-poster.webp, alt: "Talking to an agent in Eden, approving a command, and reviewing its pull request" }
+      - { src: home/media/eden-permission.webp, alt: An agent in Eden asking before it runs a command }
+      - { src: home/media/eden-approval.webp, alt: Reviewing a diff in Eden before the pull request is published }
+      - { src: home/media/eden2.webp, alt: A task in Eden }
+  - id: language
+    name: Language
+    tech: Rust
+    url: https://github.com/Scoutboy06/programming-language
+    text: A TypeScript-inspired language, with its own lexer and parser.
+    media:
+      - { src: home/media/lang1-warm.webp, alt: A function and the syntax tree my parser builds from it }
+      - { src: home/media/lang2-warm.webp, alt: A for loop and its syntax tree }
+  - id: flisp
+    name: FLISP emulator
+    tech: Rust
+    url: https://github.com/Scoutboy06/flisp-emulator
+    text: An assembler and emulator for the FLISP architecture. Watch memory and registers change live.
+    media:
+      - { src: home/media/flisp-warm.webm, poster: home/media/flisp-warm-poster.webp, alt: The emulator copying a greeting through memory }
+      - { src: home/media/flisp2-warm.webp, alt: The assembly program being run }
+  - id: ruby
+    name: Ruby CMS
+    tech: Ruby, Sinatra, SQL
+    url: https://github.com/Scoutboy06/ruby-cms
+    text: A CMS built from scratch, including the ORM underneath it.
+    light: true # a bright screenshot, dimmed a little to sit in the dark room
+    media:
+      - { src: home/media/ruby.webp, alt: The movie collection in Ruby CMS }
+
+career:
+  - { year: 2026, role: Developer, place: Inet }
+  - { year: 2025, role: "MSc, Information Technology", place: Chalmers }
+  - { year: 2024, role: "Web developer, part-time", place: Beyond Communication }
+  - { year: 2022, role: Software engineer intern, place: ELU Konsult }
+  - { year: 2021, role: Technology Programme, place: NTI Gymnasiet }
+
+# The five sleeves on the ledges are pictures, so a new record here also needs a new sleeve.
+records:
+  - { title: Random Access Memories, by: "Daft Punk, 2013" }
+  - { title: The Dark Side of the Moon, by: "Pink Floyd, 1973" }
+  - { title: Rumours, by: "Fleetwood Mac, 1977" }
+  - { title: Parachutes, by: "Coldplay, 2000" }
+  - { title: Wish You Were Here, by: "Pink Floyd, 1975" }
