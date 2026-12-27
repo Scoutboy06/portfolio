@@ -2,13 +2,16 @@ baseURL = 'https://eliasw.dev/'
 languageCode = 'en-us'
 title = 'Elias Wennerlund'
 
+# The previous site's pages, kept only until their files are deleted
+ignoreFiles = ['content/(projects|career|blog)/']
+disableKinds = ['section', 'taxonomy', 'term', 'rss']
+
+[build]
+noJSConfigInAssets = true
+
 [caches]
 [caches.images]
 dir = ':cacheDir/images'
-
-[markup]
-[markup.highlight]
-style = "tokyonight-night"
 
 [params]
 description = "Elias Wennerlund — developer at Inet and Information Technology student at Chalmers."

@@ -1,0 +1,660 @@
+/* The live stage: fixed layers that main.js moves as you scroll. */
+.live {
+  background: #07080c;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #5a4a3a transparent;
+}
+.live body {
+  color: var(--fg);
+  font:
+    18px/1.5 Instrument,
+    sans-serif;
+  overflow-x: hidden;
+}
+.live canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.live #wall {
+  z-index: 0;
+}
+.live #obj {
+  z-index: 2;
+}
+.live .L {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  /* out of sight, but still there for screen readers and the Tab key */
+  clip-path: inset(50%);
+}
+.live .L.back {
+  z-index: 1;
+}
+.live .L.v {
+  clip-path: none;
+}
+.live .L a,
+.live .L button {
+  pointer-events: auto;
+}
+.live .big {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+.live .m {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.02em;
+  padding: 0.08em 0.04em 0.16em 0;
+  margin: -0.08em 0 -0.16em;
+  vertical-align: top;
+}
+.live .m > i {
+  display: inline-block;
+  font-style: normal;
+  will-change: transform;
+}
+.live {
+  --n: min(17.4vw, 38dvh);
+}
+.live #hero h1 {
+  position: absolute;
+  inset: 0;
+  font-size: var(--n);
+}
+.live #hero h1 span {
+  position: absolute;
+  white-space: nowrap;
+}
+.live #h1a {
+  left: 3.4vw;
+  top: 9dvh;
+}
+.live #h1b {
+  position: absolute;
+  white-space: nowrap;
+  font-size: var(--n);
+  left: 3.4vw;
+  bottom: 7dvh;
+}
+.live #sub {
+  position: absolute;
+  left: 4.4vw;
+  top: calc(9dvh + var(--n) * 0.98);
+  line-height: 1.5;
+  font-size: clamp(17px, 1.5vw, 23px);
+}
+.live #say p {
+  position: absolute;
+  left: 4.4vw;
+  top: 27dvh;
+  font-size: clamp(34px, 5vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.16;
+  opacity: 0.3;
+  transition: opacity 0.7s ease;
+}
+.live #say.lit p {
+  opacity: 1;
+}
+.live #say span {
+  display: block;
+}
+.live #say span + span {
+  color: #d9c3a3;
+}
+.live #side {
+  position: absolute;
+  left: 0;
+}
+.live .shot {
+  position: absolute;
+  left: 46.5vw;
+  top: 11dvh;
+  width: min(47.5vw, 83dvh);
+  aspect-ratio: 1.6;
+  perspective: 1500px;
+}
+.live .fr {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #111;
+  box-shadow:
+    0 0 0 1px #ffffff1c,
+    0 34px 70px #000b,
+    0 0 110px #ffb45e1f;
+  will-change: transform;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.live .fr > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 0;
+  opacity: 0;
+  scale: 1.035;
+  transition:
+    opacity 0.55s,
+    scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.live .light .fr > * {
+  background: #fff;
+}
+.live .fr > .on {
+  opacity: 1;
+  scale: 1;
+}
+.live .car {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 16px);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--dim);
+}
+.live .car button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.live .car button:hover {
+  background: #ffeed61a;
+  color: var(--fg);
+}
+.live .car svg {
+  width: 18px;
+}
+.live .car span {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2ch;
+  text-align: center;
+}
+.live .gh {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  vertical-align: -4px;
+}
+.live .gh svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: rotate 0.35s;
+}
+.live .gh:hover svg {
+  rotate: -12deg;
+}
+.live .ruby h2 {
+  margin-top: 2.5vw;
+}
+.live .ruby .t {
+  margin-top: max(1.8vw, 20px) !important;
+}
+.live .pr h2 {
+  filter: drop-shadow(0 2px 14px #0008);
+  position: absolute;
+  left: 46vw;
+  top: calc(11dvh + min(29.7vw, 51.9dvh) - 2.4vw);
+  font-size: clamp(38px, 6vw, 104px);
+  white-space: nowrap;
+}
+.live .pr .t {
+  position: absolute;
+  left: 46.4vw;
+  top: calc(11dvh + min(29.7vw, 51.9dvh) + 5vw);
+  width: min(44ch, 46vw);
+}
+.live .pr small {
+  color: var(--dim);
+  font-size: 16px;
+}
+.live .pr a {
+  margin-left: 18px;
+  text-underline-offset: 4px;
+}
+.live #tracks {
+  top: auto;
+  bottom: 4dvh;
+  left: auto;
+  right: 4.4vw;
+  height: auto;
+  top: 4.2dvh;
+  bottom: auto;
+}
+.live #career h2 {
+  position: absolute;
+  left: 4.4vw;
+  top: 13dvh;
+  font-size: clamp(46px, 8.6vw, 150px);
+}
+.live .g.h {
+  left: 24vw;
+  right: 16vw;
+  height: 1px;
+  transform-origin: 0 0;
+}
+.live .g.w {
+  left: 31.4vw;
+  top: 36dvh;
+  width: 1px;
+  height: 47.5dvh;
+  transform-origin: 0 0;
+}
+.live .g.w.two {
+  left: 58.4vw;
+  transform-origin: 0 100%;
+}
+.live .g {
+  position: absolute;
+  background: var(--dim);
+  opacity: 0.55;
+}
+.live #career {
+  --t: 36dvh;
+  --rp: 9.5dvh;
+  --pad: 2.4dvh;
+}
+.live #career .h {
+  top: calc(var(--t) + var(--i) * var(--rp));
+}
+.live .row {
+  top: calc(var(--t) + var(--pad) + var(--i) * var(--rp));
+  position: absolute;
+  left: 24vw;
+  display: grid;
+  grid-template-columns: 7.6vw 26vw 1fr;
+  gap: 1vw;
+  font-size: clamp(17px, 1.65vw, 26px);
+  line-height: 1.2;
+  width: 64vw;
+}
+.live .row b {
+  font-weight: 600;
+}
+.live .row span {
+  color: var(--dim);
+}
+.live #flip .big {
+  position: absolute;
+  inset: 0;
+  font-size: calc((50vw - 43dvh) / 1.95);
+  white-space: nowrap;
+}
+@media (min-aspect-ratio: 11/10) {
+  .live #flip span {
+    position: absolute;
+    top: 50%;
+    translate: 0 -54%;
+    right: calc(50% + 42.5dvh);
+  }
+  .live #flip span + span {
+    right: auto;
+    left: calc(50% + 42.5dvh);
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .live #flip .big {
+    text-align: center;
+    padding-top: 9dvh;
+    font-size: 15vw;
+  }
+}
+.live .b {
+  color: var(--moon);
+}
+.live .b h2 {
+  position: absolute;
+  left: 4.4vw;
+  top: 12dvh;
+  font-size: clamp(40px, 6.6vw, 112px);
+  width: min(78vw, 13ch);
+}
+.live #music h2 {
+  width: auto;
+  font-size: clamp(38px, 6vw, 104px);
+}
+.live #al {
+  position: absolute;
+  font-size: clamp(15px, 1.25vw, 20px);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.live #al.on {
+  opacity: 1;
+}
+.live #al ul {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.live #al .now b {
+  display: block;
+  font-size: clamp(20px, 2vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.live #al .now b {
+  color: #fff6e6;
+}
+.live #al p {
+  position: static;
+  margin: 2px 0 0;
+  color: #dfe6fa;
+}
+.live #music h2 {
+  color: #dbe4ff;
+}
+.live .b p {
+  position: absolute;
+  left: 4.6vw;
+  width: 34ch;
+  top: calc(12dvh + 14.5vw);
+}
+.live #contact h2 {
+  position: absolute;
+  left: 4.4vw;
+  top: 14dvh;
+  font-size: clamp(54px, 11vw, 190px);
+}
+.live #contact a {
+  position: absolute;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-weight: 600;
+  font-size: clamp(15px, 1.35vw, 21px);
+}
+.live #contact a span {
+  translate: 0 2.1em;
+  transition: color 0.2s;
+}
+.live #contact a:hover span,
+.live #contact a:focus-visible span {
+  color: #ffb45e;
+}
+.live #contact .g {
+  left: 4.6vw;
+  right: 4.6vw;
+  height: 1px;
+  bottom: 15.7dvh;
+  transform-origin: 0 0;
+}
+.live nav.top {
+  position: fixed;
+  z-index: 5;
+  right: 4.4vw;
+  top: 3.4dvh;
+  display: flex;
+  gap: 22px;
+  font-size: 16px;
+}
+.live nav.top a {
+  color: var(--fg);
+  text-decoration: none;
+  opacity: 0.72;
+  padding: 6px 0;
+  transition:
+    opacity 0.25s,
+    color 0.25s;
+  text-shadow: 0 1px 10px #0007;
+  position: relative;
+}
+.live nav.top a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.live nav.top a[aria-current] {
+  opacity: 1;
+}
+.live nav.top i {
+  position: absolute;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffb45e;
+  box-shadow: 0 0 12px 1px #ff9a3c99;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.5s;
+}
+.live nav.top i.on {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .live nav.top a:hover {
+    opacity: 1;
+    color: #ffca8a;
+  }
+  .live nav.top a:not([aria-current]):hover::after {
+    transform: none;
+  }
+}
+.live button,
+.live #contact a {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.live #lampbtn {
+  position: fixed;
+  z-index: 4;
+  border-radius: 50%;
+  opacity: 0;
+}
+.live #lampbtn:focus-visible {
+  opacity: 1;
+}
+.live :focus-visible {
+  outline: 2px solid #ffb45e;
+  outline-offset: 4px;
+}
+.live {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+}
+.live #ticks {
+  position: fixed;
+  z-index: 5;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+}
+.live #ticks button {
+  width: 44px;
+  height: 20px;
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  padding-right: 14px;
+}
+.live #ticks i {
+  display: block;
+  height: 2px;
+  width: 9px;
+  background: currentColor;
+  opacity: 0.35;
+  transition:
+    width 0.35s,
+    opacity 0.35s;
+}
+.live #ticks button:hover i {
+  width: 16px;
+  opacity: 0.8;
+}
+.live #ticks [aria-current] i {
+  width: 24px;
+  opacity: 1;
+}
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .live #say p {
+    top: 62dvh;
+  }
+  .live #career .w {
+    display: none;
+  }
+  .live #career .h {
+    left: 5vw;
+    right: 5vw;
+  }
+  .live .pr h2,
+  .live .pr .t {
+    left: 5vw;
+  }
+  .live .pr h2 {
+    top: calc(12dvh + 52vw);
+  }
+  .live .pr .t {
+    width: 88vw;
+    top: calc(12dvh + 52vw + 92px);
+  }
+  .live .pr .t p {
+    margin-top: 0;
+  }
+  .live .shot {
+    left: 5vw;
+    top: 12dvh;
+    width: 90vw;
+  }
+  .live .car {
+    top: calc(100% + 8px);
+  }
+  .live #ticks {
+    display: none;
+  }
+  .live #al .now b {
+    white-space: normal;
+    width: 44vw;
+    font-size: 19px;
+  }
+  .live #flip .big {
+    padding-top: 12dvh;
+    font-size: 23vw;
+  }
+  .live #career {
+    --t: 26dvh;
+    --rp: max(10.4dvh, 68px);
+    --pad: max(1.7dvh, 11px);
+  }
+  .live .row {
+    left: 5vw;
+    width: 90vw;
+    grid-template-columns: 1fr auto;
+    gap: 3px 16px;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .live .row b {
+    order: 1;
+  }
+  .live .row span:first-child {
+    order: 2;
+    font-variant-numeric: tabular-nums;
+  }
+  .live .row span:last-child {
+    order: 3;
+    font-size: 16px;
+  }
+  .live nav.top {
+    left: 5vw;
+    right: auto;
+    gap: 15px;
+    font-size: 15px;
+  }
+  .live .b p {
+    top: calc(12dvh + 100px);
+  }
+  .live #sub {
+    top: calc(9dvh + 21vw);
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 27/20) {
+  .live .pr .t {
+    margin-top: 20px;
+  }
+}
+/* phones on their side */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .live .pr h2 {
+    font-size: 30px;
+  }
+  .live .pr .t {
+    margin-top: 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .live .pr .t p {
+    margin-top: 0;
+  }
+  .live .pr small {
+    font-size: 13px;
+  }
+  .live .car {
+    top: calc(100% + 2px);
+  }
+  .live .row {
+    font-size: 12px;
+  }
+  .live #sub {
+    font-size: 14px;
+  }
+}
+.live .fr > :not(.on) {
+  pointer-events: none;
+  visibility: hidden;
+}
+.live #hero,
+.live #hero2 {
+  color: #a9bfea;
+}
+.live .pr:not(.near) .shot {
+  display: none;
+}
+.live .L:focus {
+  outline: none;
+}
+.live .anchor {
+  display: none;
+}
+
+/* Until the wall is drawn: the same moonlight, as a plain gradient */
+.live body {
+  background: radial-gradient(90vw 80vh at 40% 40%, #33436b, #10131d 75%) fixed;
+}
